@@ -8,9 +8,9 @@ A D2 configuration looks like:
 {
   "schema_version": 1,
   "tools": {
-    "d2-dagre": {
+    "d2-tala": {
       "kind": "d2",
-      "argv": ["/absolute/path/to/d2", "--layout", "dagre"],
+      "argv": ["/absolute/path/to/d2", "--layout", "tala", "--tala-seeds", "1,2,3"],
       "version_argv": ["/absolute/path/to/d2", "--version"],
       "env": {},
       "provenance": {
@@ -24,25 +24,23 @@ A D2 configuration looks like:
 ```
 
 ```sh
-python3 -m benchmarks doctor --toolchain local.json --tools d2-dagre
-./make.sh --toolchain local.json --tools d2-dagre --output results/local-d2
+python3 -m benchmarks doctor --toolchain local.json --tools d2-tala
+./make.sh --toolchain local.json --tools d2-tala --output results/local-d2
 ```
 
-For another D2 build, add a distinct ID such as `d2-candidate`, with `kind: "d2"`. Select both IDs in the same run so they use the same corpus and sampling procedure. Choose the reference with `--baseline d2-dagre`.
+For another D2 build, add a distinct ID such as `d2-candidate`, with `kind: "d2"`. Select both IDs in the same run so they use the same corpus and sampling procedure. Choose the reference with `--baseline d2-tala`.
 
-Compare each configuration within the same workload and output format. The default includes SVG and PNG for basic 2-, 10-, and 100-node trees and the real-world complex corpus, with separate results for each dimension. For example, `./make.sh --toolchain local.json --tools d2-dagre d2-candidate --category basic --formats svg png` measures both configurations on all three basic sizes. `--nodes 100` limits the run to the basic 100-node case; it does not select real-world diagrams by their node counts. Reports compare elapsed CLI time and do not score output file size.
+Compare each configuration within the same workload and output format. The default includes SVG and PNG for basic 2-, 10-, and 100-node trees and the real-world complex corpus, with separate results for each dimension. For example, `./make.sh --toolchain local.json --tools d2-tala d2-candidate --category basic --formats svg png` measures both configurations on all three basic sizes. `--nodes 100` limits the run to the basic 100-node case; it does not select real-world diagrams by their node counts. Reports compare elapsed CLI time and do not score output file size.
 
-## D2 / TALA
+## Historical comparison
 
-The pinned public D2 binary includes both Dagre and TALA. Setup registers `d2-dagre` and `d2-tala` against that same executable, with `--layout tala --tala-seeds 1,2,3` for TALA. The fixed seeds keep its search inputs consistent across invocations.
-
-To compare the two built-in layouts:
+The September 2026 reference used the pinned D2 build with Dagre and TALA. Setup still registers both against that binary. To repeat its five-tool selection and baseline with the pinned build, run the following command.
 
 ```sh
-./make.sh --tools d2-dagre d2-tala
+./make.sh --tools d2-dagre d2-tala mermaid-dagre graphviz-dot plantuml-dot --baseline d2-dagre
 ```
 
-For a custom D2 build, use `kind: "d2"` with the appropriate layout arguments and record the exact source revision and build flags. Reuse the same executable for both configurations to isolate the layout choice.
+Use the TALA configuration above with a current D2 build. If a custom run needs a different reference tool, pass its ID with `--baseline`. Reports and exports reuse the recorded baseline by default.
 
 ## Other configurations
 

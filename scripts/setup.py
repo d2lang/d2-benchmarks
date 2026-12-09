@@ -172,17 +172,26 @@ def ensure_installed(tools: Path) -> None:
         install(tools, tools / 'cache')
 
 
+# Dagre was present in the September reference binary. Keep its original
+# configuration available only for reproductions with that exact revision.
+REFERENCE_D2_REVISION = '52a59749a4e4ce600b877511acfbb15b9aa5d9ce'
+
+
 def d2_definitions(binary: Path, versions: dict, common: dict) -> dict:
     provenance = dict(common, source='https://github.com/d2lang/d2', revision=versions['d2_revision'],
                       go=versions['go'], build='CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"',
                       binary_sha256=digest(binary))
-    return {
-        'd2-dagre': {'kind': 'd2', 'argv': [str(binary), '--layout', 'dagre'],
-                     'version_argv': [str(binary), '--version'], 'env': {}, 'provenance': dict(provenance)},
+    definitions = {
         'd2-tala': {'kind': 'd2', 'argv': [str(binary), '--layout', 'tala', '--tala-seeds', '1,2,3'],
                     'version_argv': [str(binary), '--version'], 'env': {},
                     'provenance': dict(provenance, tala_seeds=[1, 2, 3])},
     }
+    if versions['d2_revision'] == REFERENCE_D2_REVISION:
+        definitions['d2-dagre'] = {
+            'kind': 'd2', 'argv': [str(binary), '--layout', 'dagre'],
+            'version_argv': [str(binary), '--version'], 'env': {}, 'provenance': dict(provenance),
+        }
+    return definitions
 
 
 def install(tools: Path, cache: Path) -> None:

@@ -441,12 +441,15 @@ def _write_markdown(root: Path, summary: dict) -> None:
     (root / "report.md").write_text("\n".join(lines))
 
 
-def generate(run_dir: Path, baseline: str = "d2-dagre", bootstrap: int = 2000) -> dict:
+def generate(run_dir: Path, baseline: str | None = None, bootstrap: int = 2000) -> dict:
     """Read immutable run records and write reproducible statistics and HTML reports."""
     if not isinstance(bootstrap, int) or bootstrap < 0:
         raise ValueError("bootstrap must be a nonnegative integer")
     root=Path(run_dir).resolve()
     run=json.loads((root/"run.json").read_text())
+    # Runs recorded before the baseline field used D2 / Dagre by default.
+    if baseline is None:
+        baseline=run.get("baseline", "d2-dagre")
     rows,errors=_read_rows(root/"raw.jsonl")
     rows,review=_apply_review(root,rows)
     summary=_summarize(root,run,rows,errors,baseline,bootstrap)

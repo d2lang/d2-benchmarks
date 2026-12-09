@@ -29,7 +29,7 @@ cd d2-benchmarks
 ./make.sh
 ```
 
-Supports macOS on Apple silicon and Ubuntu 24.04 on x86-64. The script downloads pinned tools on first use, then runs all 13 diagrams in SVG and PNG with all five configurations above. D2 includes TALA. Allow about 30 minutes, plus first-time setup. Open the printed `index.html` path for results and diagrams.
+Supports macOS on Apple silicon and Ubuntu 24.04 on x86-64. The script downloads pinned tools on first use, then runs all 13 diagrams in SVG and PNG with D2 / TALA, Mermaid / Dagre, Graphviz / dot and PlantUML / dot. New runs use D2 / TALA as their baseline. The September results above retain their original D2 revision and configurations. Allow about 30 minutes, plus first-time setup. Open the printed `index.html` path for results and diagrams.
 
 Use `./make.sh --help` to choose tools, formats, or diagrams. Run on an idle machine.
 

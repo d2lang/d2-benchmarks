@@ -21,7 +21,8 @@ from xml.etree import ElementTree as ET
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_TOOLS = ["d2-dagre", "d2-tala", "mermaid-dagre", "graphviz-dot", "plantuml-dot"]
+DEFAULT_BASELINE = "d2-tala"
+PUBLIC_TOOLS = [DEFAULT_BASELINE, "mermaid-dagre", "graphviz-dot", "plantuml-dot"]
 KINDS = {"d2": ".d2", "mermaid": ".mmd", "graphviz": ".dot", "plantuml": ".puml"}
 
 
@@ -306,7 +307,7 @@ def run(args) -> tuple[Path, int]:
     metadata = {"schema_version": 1, "run_id": output.name, "label": args.label,
                 "started_utc": utc(), "status": "running", "seed": args.seed,
                 "warmups": args.warmups, "repetitions": args.repetitions, "timeout_seconds": args.timeout,
-                "tools": args.tools, "formats": args.formats, "fixtures": fixtures, "jobs": jobs, "environment": env,
+                "baseline": args.baseline, "tools": args.tools, "formats": args.formats, "fixtures": fixtures, "jobs": jobs, "environment": env,
                 "smoke": args.repetitions < 10, "corpus_validation": validation,
                 "config_sha256": config_hashes, "repository": git_info,
                 "method": "serial randomized complete rounds; fresh process; warm filesystem; no outlier deletion",

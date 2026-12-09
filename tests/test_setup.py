@@ -9,7 +9,7 @@ import tempfile
 import unittest
 import zipfile
 
-from benchmarks.runner import PUBLIC_TOOLS, command_for
+from benchmarks.runner import command_for
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,10 +21,12 @@ class SetupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             binary = Path(folder) / 'd2 with spaces'
             binary.write_bytes(b'public D2 fixture')
-            versions = {'d2_revision': 'fixture-revision', 'go': '1.27.0'}
+            versions = {'d2_revision': SETUP['REFERENCE_D2_REVISION'], 'go': '1.27.0'}
             common = {'runtime_lock_sha256': 'fixture-lock', 'setup_platform': 'test'}
             definitions = SETUP['d2_definitions'](binary, versions, common)
-            self.assertEqual(list(definitions), PUBLIC_TOOLS[:2])
+            self.assertEqual(set(definitions), {'d2-tala', 'd2-dagre'})
+            candidate = SETUP['d2_definitions'](binary, dict(versions, d2_revision='candidate'), common)
+            self.assertEqual(list(candidate), ['d2-tala'])
             dagre, tala = definitions['d2-dagre'], definitions['d2-tala']
             self.assertEqual(dagre['argv'], [str(binary), '--layout', 'dagre'])
             self.assertEqual(tala['argv'], [str(binary), '--layout', 'tala', '--tala-seeds', '1,2,3'])
