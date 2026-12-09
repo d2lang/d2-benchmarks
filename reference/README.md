@@ -13,7 +13,8 @@ Both D2 layouts use the same public build; TALA uses seeds `1,2,3`. Local reposi
 To rerun with the pinned tools:
 
 ```sh
-env -u GOMAXPROCS ./make.sh --seed 20260905 --output results/reference
+env -u GOMAXPROCS ./make.sh --seed 20260905 --output results/reference \
+  --tools d2-dagre d2-tala mermaid-dagre graphviz-dot plantuml-dot --baseline d2-dagre
 ```
 
 See [setup](../docs/SETUP.md) for prerequisites and options.
