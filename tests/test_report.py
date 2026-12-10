@@ -68,6 +68,15 @@ class ReportTest(unittest.TestCase):
             self.assertTrue((self.root/name).is_file())
         self.assertIn("synthetic-test",(self.root/"index.html").read_text())
 
+    def test_report_preserves_recorded_baseline_and_legacy_default(self):
+        meta, rows = self.mock_run()
+        self.save(meta, rows)
+        self.assertEqual(generate(self.root, bootstrap=0)["baseline"], "d2-dagre")
+        meta["baseline"] = "graphviz-dot"
+        self.save(meta, rows)
+        self.assertEqual(generate(self.root, bootstrap=0)["baseline"], "graphviz-dot")
+        self.assertEqual(generate(self.root, baseline="d2-dagre", bootstrap=0)["baseline"], "d2-dagre")
+
     def test_failed_attempt_does_not_make_success_only_leaderboard(self):
         meta,rows=self.mock_run()
         row=next(r for r in rows if r["fixture"]=="a" and r["tool"]=="graphviz-dot" and r["round"]==2)

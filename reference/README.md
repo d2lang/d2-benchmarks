@@ -10,10 +10,11 @@ All PNG cases use 2× density. D2 output hashes were stable throughout. Backgrou
 
 Both D2 layouts use the same public build; TALA uses seeds `1,2,3`. Local repository paths are replaced with `${REPO}`; input and rendered bytes retain their original hashes.
 
-To rerun with the pinned tools:
+To rerun with the pinned tools, select `d2-tala-reference` for the original TALA seed list.
 
 ```sh
-env -u GOMAXPROCS ./make.sh --seed 20260905 --output results/reference
+env -u GOMAXPROCS ./make.sh --seed 20260905 --output results/reference \
+  --tools d2-dagre d2-tala-reference mermaid-dagre graphviz-dot plantuml-dot --baseline d2-dagre
 ```
 
 See [setup](../docs/SETUP.md) for prerequisites and options.

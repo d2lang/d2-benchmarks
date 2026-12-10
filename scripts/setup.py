@@ -137,7 +137,8 @@ def setup_state() -> dict:
     lock_files = [RUNTIME / 'pins.json', native_lock_path, RUNTIME / 'package.json', RUNTIME / 'package-lock.json']
     lock_hashes = {str(p.relative_to(ROOT)): digest(p) for p in lock_files}
     fingerprint = hashlib.sha256(json.dumps(lock_hashes, sort_keys=True).encode()).hexdigest()
-    return {'platform': target, 'fingerprint': fingerprint, 'lock_hashes': lock_hashes}
+    return {'platform': target, 'fingerprint': fingerprint, 'lock_hashes': lock_hashes,
+            'setup_sha256': digest(Path(__file__))}
 
 
 def ready(tools: Path, state: dict) -> bool:
@@ -146,6 +147,7 @@ def ready(tools: Path, state: dict) -> bool:
         manifest = json.loads((tools / 'setup-manifest.json').read_text())
         if (manifest.get('platform') != state['platform'] or
                 manifest.get('lock_hashes') != state['lock_hashes'] or
+                manifest.get('setup_sha256') != state['setup_sha256'] or
                 manifest.get('toolchain_sha256') != digest(tools / 'toolchain.json')):
             return False
         toolchain = json.loads((tools / 'toolchain.json').read_text())
@@ -172,17 +174,31 @@ def ensure_installed(tools: Path) -> None:
         install(tools, tools / 'cache')
 
 
+# Dagre was present in the September reference binary. Keep its original
+# configuration available only for reproductions with that exact revision.
+REFERENCE_D2_REVISION = '52a59749a4e4ce600b877511acfbb15b9aa5d9ce'
+
+
 def d2_definitions(binary: Path, versions: dict, common: dict) -> dict:
     provenance = dict(common, source='https://github.com/d2lang/d2', revision=versions['d2_revision'],
                       go=versions['go'], build='CGO_ENABLED=0 go build -trimpath -ldflags="-s -w"',
                       binary_sha256=digest(binary))
-    return {
-        'd2-dagre': {'kind': 'd2', 'argv': [str(binary), '--layout', 'dagre'],
-                     'version_argv': [str(binary), '--version'], 'env': {}, 'provenance': dict(provenance)},
-        'd2-tala': {'kind': 'd2', 'argv': [str(binary), '--layout', 'tala', '--tala-seeds', '1,2,3'],
+    definitions = {
+        'd2-tala': {'kind': 'd2', 'argv': [str(binary), '--layout', 'tala'],
                     'version_argv': [str(binary), '--version'], 'env': {},
-                    'provenance': dict(provenance, tala_seeds=[1, 2, 3])},
+                    'provenance': dict(provenance)},
     }
+    if versions['d2_revision'] == REFERENCE_D2_REVISION:
+        definitions['d2-tala-reference'] = {
+            'kind': 'd2', 'argv': [str(binary), '--layout', 'tala', '--tala-seeds', '1,2,3'],
+            'version_argv': [str(binary), '--version'], 'env': {},
+            'provenance': dict(provenance, tala_seeds=[1, 2, 3]),
+        }
+        definitions['d2-dagre'] = {
+            'kind': 'd2', 'argv': [str(binary), '--layout', 'dagre'],
+            'version_argv': [str(binary), '--version'], 'env': {}, 'provenance': dict(provenance),
+        }
+    return definitions
 
 
 def install(tools: Path, cache: Path) -> None:
@@ -345,6 +361,7 @@ def install(tools: Path, cache: Path) -> None:
     manifest = {'schema_version': 1, 'completed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 'platform': target, 'pins': pins, 'lock_hashes': lock_hashes, 'versions': versions,
                 'toolchain_sha256': digest(tools / 'toolchain.json'),
+                'setup_sha256': state['setup_sha256'],
                 'installed_native_packages': installed, 'graphviz_backends': graphviz_backends,
                 'mermaid_browser': {'variant': pins['versions']['browser_variant'], 'headless_mode': mermaid_browser_mode,
                                     'default_verified_from': '@mermaid-js/mermaid-cli/src/index.js'},

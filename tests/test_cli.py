@@ -18,8 +18,9 @@ class CliTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(main(), 1)
         self.assertEqual(events, ['setup', 'run', 'report'])
+        self.assertEqual(run.call_args.args[0].baseline, 'd2-tala')
         self.assertEqual(run.call_args.args[0].tools,
-                         ['d2-dagre', 'd2-tala', 'mermaid-dagre', 'graphviz-dot', 'plantuml-dot'])
+                         ['d2-tala', 'mermaid-dagre', 'graphviz-dot', 'plantuml-dot'])
 
     def test_explicit_toolchain_skips_install_and_preserves_arguments(self):
         with patch('sys.argv', ['benchmarks', 'run', '--setup', '--toolchain', 'custom tools.json',

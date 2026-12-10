@@ -137,7 +137,7 @@ class SessionTests(unittest.TestCase):
                      for name, flag in [('d2-good', 'pass'), ('d2-bad', 'fail')]}
             config = root / 'tools.json'
             config.write_text(json.dumps({'schema_version': 1, 'tools': tools}))
-            args = SimpleNamespace(toolchain=config, tools=list(tools), formats=['svg'], fixtures=None,
+            args = SimpleNamespace(toolchain=config, baseline='d2-tala', tools=list(tools), formats=['svg'], fixtures=None,
                                    output=root/'result', label='test', seed=1, warmups=1, repetitions=2, timeout=5)
             with patch('benchmarks.runner.ROOT', root), patch('benchmarks.corpus.validate_corpus', return_value={'errors': []}), patch('benchmarks.corpus.validate_svg', return_value={'errors': []}):
                 output, code = run(args)

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from .runner import ROOT, PUBLIC_TOOLS, hardware, inspect_tools, load_toolchain, run
+from .runner import DEFAULT_BASELINE, ROOT, PUBLIC_TOOLS, hardware, inspect_tools, load_toolchain, run
 
 
 def positive(value: str) -> int:
@@ -45,11 +45,11 @@ def main() -> int:
     measure.add_argument("--seed", type=int, default=20260905)
     measure.add_argument("--output", type=Path, default=ROOT / "results" / dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"))
     measure.add_argument("--label", default="Local benchmark")
-    measure.add_argument("--baseline", default="d2-dagre")
+    measure.add_argument("--baseline", default=DEFAULT_BASELINE, help="reference tool for ratios (default: d2-tala)")
     measure.add_argument("--bootstrap", type=positive, default=2000)
     reporting = sub.add_parser("report", help="regenerate reports from retained raw samples")
     reporting.add_argument("run_dir", type=Path)
-    reporting.add_argument("--baseline", default="d2-dagre")
+    reporting.add_argument("--baseline", help="override the reference tool recorded for this run")
     reporting.add_argument("--bootstrap", type=positive, default=2000)
     args = parser.parse_args()
     try:

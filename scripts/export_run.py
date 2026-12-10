@@ -30,7 +30,7 @@ def redact(value, prefixes):
     return value
 
 
-def export(source: Path, destination: Path, prefixes: list[tuple[str, str]], baseline: str = 'd2-dagre') -> dict:
+def export(source: Path, destination: Path, prefixes: list[tuple[str, str]], baseline: str | None = None) -> dict:
     source, destination = source.resolve(), destination.resolve()
     if destination.exists():
         raise FileExistsError(f'Refusing to overwrite {destination}')
@@ -104,7 +104,7 @@ def main():
     parser.add_argument('archive', type=Path)
     parser.add_argument('--redact-prefix', action='append', default=[], metavar='PATH=TOKEN',
                         help='replace this host path prefix in JSON records; repeatable, longest prefix first')
-    parser.add_argument('--baseline', default='d2-dagre')
+    parser.add_argument('--baseline', help='override the reference tool recorded for this run')
     args = parser.parse_args()
     prefixes = []
     for entry in args.redact_prefix:
