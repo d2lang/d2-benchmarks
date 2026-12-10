@@ -29,7 +29,7 @@ The real-world corpus adds nesting, richer text, and application-specific struct
 
 Run the experiment on a machine with minimal background work, a stable power mode, and enough memory to avoid swapping. Record power/CPU-affinity settings when relevant and repeat complete sessions. The runner records hardware/OS/Python information, available CPU affinity/governor information, timestamps, load averages, exact commands, tool version output, executable/entry-file hashes, setup provenance, corpus hashes, and harness file hashes. It does not change CPU governors, disable turbo, clear caches, request elevated priority, or silently tune the host. Those choices affect representativeness and must be deliberate.
 
-New runs use D2 / TALA, Mermaid / Dagre, Graphviz / dot, and PlantUML / dot. D2 / TALA uses fixed seeds `1,2,3` and is the default reference for ratios. The September reference run also measured D2 / Dagre using the same pinned D2 binary. There are four source formats. A custom toolchain may add other builds; record their exact revisions and configuration.
+New runs use D2 / TALA, Mermaid / Dagre, Graphviz / dot, and PlantUML / dot. D2 / TALA leaves seed selection to the selected binary and is the default reference for ratios. The September reference run explicitly selected TALA seeds `1,2,3` and also measured D2 / Dagre using the same pinned D2 binary. There are four source formats. A custom toolchain may add other builds; record their exact revisions and configuration.
 
 ## Correctness before speed
 

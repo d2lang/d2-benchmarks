@@ -13,7 +13,7 @@ from typing import Any
 
 SCHEMA_VERSION = 2
 TOOL_NAMES = {
-    "d2-dagre": "D2 / Dagre", "d2-tala": "D2 / TALA",
+    "d2-dagre": "D2 / Dagre", "d2-tala": "D2 / TALA", "d2-tala-reference": "D2 / TALA (seeds 1,2,3)",
     "mermaid-dagre": "Mermaid / Dagre", "graphviz-dot": "Graphviz / dot",
     "plantuml-dot": "PlantUML / Graphviz",
 }
@@ -495,7 +495,7 @@ _HTML = r'''<!doctype html>
 <script type="application/json" id="data">__DATA__</script><script>
 'use strict';
 const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id);
-const names={'d2-dagre':'D2 / Dagre','d2-tala':'D2 / TALA','mermaid-dagre':'Mermaid / Dagre','graphviz-dot':'Graphviz / dot','plantuml-dot':'PlantUML / Graphviz'};
+const names={'d2-dagre':'D2 / Dagre','d2-tala':'D2 / TALA','d2-tala-reference':'D2 / TALA (seeds 1,2,3)','mermaid-dagre':'Mermaid / Dagre','graphviz-dot':'Graphviz / dot','plantuml-dot':'PlantUML / Graphviz'};
 const name=t=>names[t]||t,n=v=>v==null?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:2}),ci=x=>x?`${n(x[0])}–${n(x[1])}`:'—';
 const text=(tag,value,cls)=>{const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e;};
 const addOption=(el,value,label)=>{const o=text('option',label);o.value=value;el.append(o);};

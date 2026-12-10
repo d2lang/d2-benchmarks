@@ -10,7 +10,7 @@ A D2 configuration looks like:
   "tools": {
     "d2-tala": {
       "kind": "d2",
-      "argv": ["/absolute/path/to/d2", "--layout", "tala", "--tala-seeds", "1,2,3"],
+      "argv": ["/absolute/path/to/d2", "--layout", "tala"],
       "version_argv": ["/absolute/path/to/d2", "--version"],
       "env": {},
       "provenance": {
@@ -34,10 +34,10 @@ Compare each configuration within the same workload and output format. The defau
 
 ## Historical comparison
 
-The September 2026 reference used the pinned D2 build with Dagre and TALA. Setup still registers both against that binary. To repeat its five-tool selection and baseline with the pinned build, run the following command.
+The September 2026 reference used the pinned D2 build with Dagre and TALA. For that pinned binary, setup also registers `d2-tala-reference` with the original explicit seed list `1,2,3`. To repeat its five-tool selection and baseline with the pinned build, run the following command.
 
 ```sh
-./make.sh --tools d2-dagre d2-tala mermaid-dagre graphviz-dot plantuml-dot --baseline d2-dagre
+./make.sh --tools d2-dagre d2-tala-reference mermaid-dagre graphviz-dot plantuml-dot --baseline d2-dagre
 ```
 
 Use the TALA configuration above with a current D2 build. If a custom run needs a different reference tool, pass its ID with `--baseline`. Reports and exports reuse the recorded baseline by default.

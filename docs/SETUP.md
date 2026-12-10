@@ -8,7 +8,7 @@ Run from the repository root:
 
 This installs the pinned tools if needed, then runs the complete benchmark and generates its reports. Later invocations reuse a completed installation with matching pins. Pass runner options directly, for example `./make.sh --formats svg`. `./make.sh --help` displays options without installing diagram tools. An explicit `--toolchain PATH` uses your existing tools and skips automatic tool setup.
 
-The default measures D2 / TALA, Mermaid / Dagre, Graphviz / dot and PlantUML / dot. D2 / TALA uses fixed seeds `1,2,3` and serves as the baseline for ratios. Each configuration renders SVG and PNG for three basic diagrams (2, 10, and 100 nodes) and ten real-world complex diagrams. Reports keep every basic size and each real-world output format separate. The default sampling plan is three warm-up rounds and twenty measured rounds; reported metrics concern rendering time, not file size.
+The default measures D2 / TALA, Mermaid / Dagre, Graphviz / dot and PlantUML / dot. D2 / TALA uses the selected D2 binary’s automatic seed selection and serves as the baseline for ratios. Each configuration renders SVG and PNG for three basic diagrams (2, 10, and 100 nodes) and ten real-world complex diagrams. Reports keep every basic size and each real-world output format separate. The default sampling plan is three warm-up rounds and twenty measured rounds; reported metrics concern rendering time, not file size.
 
 To select part of the matrix:
 
@@ -34,7 +34,7 @@ Setup supports native macOS arm64 and Linux x86_64. Ubuntu 24.04 is the Linux CI
 
 The script installs executables and caches under `.tools/`. It does not run sudo, initialize a shell, change PATH permanently, register a user conda environment, or install global npm/pip packages. No Docker image is provided. Allow several gigabytes of free space for the downloaded archives, native libraries, Chromium, npm dependencies, Go modules, and compilation cache.
 
-Setup renders a small graph to both SVG and PNG with all five pinned configurations, including the historical D2 / Dagre entry, before declaring success. These smoke renders check execution, not performance or equivalence across the full corpus. The benchmark command performs the corpus run separately.
+Setup renders a small graph to both SVG and PNG with all registered configurations, including the historical Dagre and fixed-seed TALA entries, before declaring success. These smoke renders check execution, not performance or equivalence across the full corpus. The benchmark command performs the corpus run separately.
 
 ## Frozen versions
 
